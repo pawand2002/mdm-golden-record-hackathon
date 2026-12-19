@@ -70,6 +70,7 @@ tests/test_pipeline_local.py   matching regression gate (runs without a workspac
 .github/workflows/deploy-2026-12-19.yml   CI/CD
 ai-hackathon-mdm-presentation-*.pptx  hackathon presentation (plain and animated)
 voiceover-script-v2-2026-12-19.md      narration script for the demo video
+docs/screenshots/                steward app screenshots
 ```
 
 ## Run it
@@ -102,6 +103,30 @@ Run the matching checks locally (needs `pip install rapidfuzz`): `python -I test
 5. **Audit trail:** see APPROVE / REJECT with before and after cluster IDs, scores and the AI explanation,
    plus the automatic GOLDEN_BUILD events. Back in the queue, use **Unmerge** on an auto-merged pair and watch the
    golden record split and an `UNMERGE` event appear.
+
+## Steward app
+
+The review console runs as a Databricks App (Streamlit) and queries as the signed-in user. Screenshots from the demo run (114 records):
+
+**Overview** - 114 source records become 50 golden records; 99 auto-merged pairs, 3 awaiting review.
+
+![Overview](docs/screenshots/steward-overview-2026-12-19.png)
+
+**Duplicates and scores** - per-field scores, rules fired and the AI decision for every pair.
+
+![Duplicates and scores](docs/screenshots/steward-scores-2026-12-19.png)
+
+**Approval queue** - uncertain pairs wait for a steward to approve or reject.
+
+![Approval queue](docs/screenshots/steward-queue-2026-12-19.png)
+
+**Golden record and lineage** - each attribute shows its chosen source, rule and alternatives.
+
+![Golden record](docs/screenshots/steward-golden-2026-12-19.png)
+
+**Audit trail** - append-only events with scores and AI explanations.
+
+![Audit trail](docs/screenshots/steward-audit-2026-12-19.png)
 
 ## CI/CD
 
