@@ -7,6 +7,7 @@ and builds golden records with attribute-level lineage and an append-only audit 
 Everything is deployed as one Databricks Asset Bundle and runs in the workspace.
 
 Source: https://github.com/pawand2002/mdm-golden-record-hackathon
+Demo video (3 min 45 s, with narration): https://claude.ai/artifact/SRBVzvw3XZrxvnq5qBAWZu
 
 ```
 git clone https://github.com/pawand2002/mdm-golden-record-hackathon.git
@@ -67,6 +68,8 @@ src/01-..03-*.py               pipeline notebooks;  src/mdm_sample.py  sample da
 app/app.py app.yaml            steward console;     app/mdm_core.py    shared matching + survivorship logic
 tests/test_pipeline_local.py   matching regression gate (runs without a workspace)
 .github/workflows/deploy-2026-12-19.yml   CI/CD
+ai-hackathon-mdm-presentation-*.pptx  hackathon presentation (plain and animated)
+voiceover-script-v2-2026-12-19.md      narration script for the demo video
 ```
 
 ## Run it
