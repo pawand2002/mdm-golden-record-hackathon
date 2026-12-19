@@ -28,6 +28,10 @@ git clone https://github.com/pawand2002/mdm-golden-record-hackathon.git
 
 ## Architecture
 
+![Architecture diagram](docs/architecture-diagram-2026-12-19.png)
+
+The same flow as a text sketch:
+
 ```
 ERP / CRM / E-comm / Partner   (own schemas)
         |  01 ingest
@@ -68,9 +72,8 @@ src/01-..03-*.py               pipeline notebooks;  src/mdm_sample.py  sample da
 app/app.py app.yaml            steward console;     app/mdm_core.py    shared matching + survivorship logic
 tests/test_pipeline_local.py   matching regression gate (runs without a workspace)
 .github/workflows/deploy-2026-12-19.yml   CI/CD
-ai-hackathon-mdm-presentation-*.pptx  hackathon presentation (plain and animated)
-voiceover-script-v2-2026-12-19.md      narration script for the demo video
-docs/screenshots/                steward app screenshots
+ai-hackathon-mdm-presentation.pptx    hackathon presentation (animated)
+docs/                            architecture diagram; docs/screenshots/ steward app screenshots
 ```
 
 ## Run it
