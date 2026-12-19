@@ -1,0 +1,33 @@
+resources:
+  jobs:
+    mdm_pipeline:
+      name: mdm-golden-record-pipeline
+      description: Bronze -> standardise/match -> AI explanations -> golden records + lineage + audit
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: model
+          default: ${var.model}
+      tasks:
+        - task_key: ingest_bronze
+          notebook_task:
+            notebook_path: ../src/01-sample-data-bronze-2026-12-19.py
+            base_parameters:
+              catalog: "{{job.parameters.catalog}}"
+
+        - task_key: standardise_and_match
+          depends_on:
+            - task_key: ingest_bronze
+          notebook_task:
+            notebook_path: ../src/02-standardise-and-match-2026-12-19.py
+            base_parameters:
+              catalog: "{{job.parameters.catalog}}"
+
+        - task_key: explain_and_build_golden
+          depends_on:
+            - task_key: standardise_and_match
+          notebook_task:
+            notebook_path: ../src/03-ai-explain-and-golden-2026-12-19.py
+            base_parameters:
+              catalog: "{{job.parameters.catalog}}"
+              model: "{{job.parameters.model}}"

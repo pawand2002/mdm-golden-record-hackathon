@@ -1,0 +1,50 @@
+# Asset bundle for the MDM deduplication + golden record demo.
+# CI/CD flow:  validate --strict  ->  deploy  ->  run   (see .github/workflows)
+bundle:
+  name: mdm-golden-record
+
+include:
+  - resources/*.yml
+
+# Ship the shared modules with the notebooks (notebooks import ../app/mdm_core.py)
+sync:
+  include:
+    - app/mdm_core.py
+    - src/mdm_sample.py
+
+variables:
+  catalog:
+    description: Your own catalog; layered schemas bronze/silver/gold/audit are created inside it
+    default: pawankumar_d
+  model:
+    description: Unity Gateway model service used by ai_query for match explanations
+    default: system.ai.claude-sonnet-5-5
+  warehouse_id:
+    description: SQL warehouse the steward app queries (your own, not the shared platform one)
+    lookup:
+      warehouse: pawankumar_d
+  app_name:
+    description: Databricks App name (workspace-global, max 30 chars)
+    default: mdm-steward-${workspace.current_user.domain_friendly_name}
+
+targets:
+  dev:
+    default: true
+    mode: development
+    workspace:
+      profile: ai_hackathon
+
+  prod:
+    mode: production
+    workspace:
+      profile: ai_hackathon
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/prod
+    variables:
+      model: system.ai.claude-sonnet-5-5
+      app_name: mdm-steward
+
+  # Used by GitHub Actions: auth comes from DATABRICKS_HOST / DATABRICKS_CLIENT_ID / DATABRICKS_CLIENT_SECRET
+  ci:
+    mode: development
+    variables:
+      app_name: mdm-steward-ci

@@ -1,0 +1,64 @@
+name: mdm-golden-record
+
+# CI: every pull request is unit-checked and the bundle is validated.
+# CD: merging to main deploys the bundle and runs the pipeline (which carries its own quality gate).
+#
+# Required repository secrets (service principal, OAuth M2M):
+#   DATABRICKS_HOST           e.g. https://diggibyte.databricks.com
+#   DATABRICKS_CLIENT_ID      service principal application ID
+#   DATABRICKS_CLIENT_SECRET  service principal OAuth secret
+# The service principal needs: CAN_USE on the SQL warehouse, and in the target catalog
+# USE CATALOG + CREATE SCHEMA (the pipeline creates bronze/silver/gold/audit).
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mdm-golden-record-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+  DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
+  DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
+  DATABRICKS_BUNDLE_ENV: ci
+
+jobs:
+  validate:
+    name: Test and validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Matching regression gate (no workspace needed)
+        run: |
+          pip install rapidfuzz
+          python -I tests/test_pipeline_local.py
+      - uses: databricks/setup-cli@main
+      - name: Validate bundle (strict)
+        run: databricks bundle validate --strict -t ci
+
+  deploy:
+    name: Deploy and run
+    needs: validate
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment: ci   # add required reviewers on this GitHub environment to gate deploys
+    steps:
+      - uses: actions/checkout@v4
+      - uses: databricks/setup-cli@main
+      - name: Deploy bundle
+        run: databricks bundle deploy -t ci
+      - name: Run pipeline (fails if any task or the quality gate fails)
+        run: databricks bundle run mdm_pipeline -t ci
+      - name: Start steward app
+        run: databricks bundle run mdm_steward -t ci

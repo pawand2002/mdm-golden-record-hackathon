@@ -1,0 +1,13 @@
+resources:
+  apps:
+    mdm_steward:
+      name: ${var.app_name}
+      description: MDM steward console - approve uncertain matches, view golden records and lineage, audit trail
+      source_code_path: ../app
+      user_api_scopes:
+        - sql
+      resources:
+        - name: sql-warehouse
+          sql_warehouse:
+            id: ${var.warehouse_id}
+            permission: CAN_USE
