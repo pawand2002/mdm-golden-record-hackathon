@@ -24,7 +24,7 @@ git clone https://github.com/pawand2002/mdm-golden-record-hackathon.git
 | Controlled approval for uncertain matches | Steward app, **Approval queue** tab (approve / reject with a reason) |
 | Golden record with source-to-target lineage | `gold.customer_golden`, `gold.lineage`, `gold.cluster_members`; app **Golden records** tab |
 | Auditable merge history | `audit.merge_history` (append-only) and `audit.review_decisions`; app **Audit trail** tab |
-| Sample duplicates and inconsistent attributes | `src/mdm_sample.py` (67 records, 54 true duplicate pairs, planted hard cases) |
+| Sample duplicates and inconsistent attributes | `src/mdm_sample.py` (114 records, 100 true duplicate pairs, planted hard cases) |
 
 ## Architecture
 
@@ -92,7 +92,7 @@ Run the matching checks locally (needs `pip install rapidfuzz`): `python -I test
 
 ## Demo script (about 5 minutes)
 
-1. **Overview tab:** 67 source records become 32 golden records; blocking cut 2,211 possible pairs to 84.
+1. **Overview tab:** 114 source records become 50 golden records; blocking cut 6,441 possible pairs to 143.
 2. **Duplicates & scores:** pick `CRM:C2056~ERP:E1055` (two different John Smiths): same name, low score, no match.
    Pick an auto-merged pair: "Bob" vs "Robert" with different phone formats, and read the AI explanation.
 3. **Approval queue:** three uncertain pairs. Approve `ERP:E1061~PARTNER:P4062` (James Wilson / "J. Wilson",
@@ -116,12 +116,12 @@ Run the matching checks locally (needs `pip install rapidfuzz`): `python -I test
 
 | Metric | Value |
 |---|---|
-| Source records / golden records | 67 / 32 (52.2% duplicate reduction) |
-| Auto-merge precision | 100% (53 of 53 pairs correct) |
-| Recall (auto-merge + review) | 100% (54 of 54 true pairs found) |
-| Pair reduction from blocking | 26x |
+| Source records / golden records | 114 / 50 (56.1% duplicate reduction) |
+| Auto-merge precision | 100% (99 of 99 pairs correct) |
+| Recall (auto-merge + review) | 100% (100 of 100 true pairs found) |
+| Pair reduction from blocking | 45x (6,441 possible pairs to 143) |
 | Uncertain pairs for a human | 3 (1 true duplicate, 2 different people) |
-| AI explanations from the LLM | 57 of 57 |
+| AI explanations from the LLM | 103 of 103 |
 
 Evaluation uses planted ground truth (`bronze.ground_truth`), which the matching never reads.
 These numbers come from a small, reproducible sample designed to include hard cases; they are not a claim about

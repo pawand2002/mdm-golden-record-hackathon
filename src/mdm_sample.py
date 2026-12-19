@@ -39,6 +39,27 @@ BASE = [
     ("Isabella", "Scott", "62 Sycamore Court", "Detroit", "48226", "3135550129", "isabella.scott@gmail.com"),
     ("Ethan", "Green", "710 Dogwood Street", "Baltimore", "21202", "4105550136", "ethan.green@yahoo.com"),
 ]
+# 18 more personas for the 100+ record version (distinct names, cities, phones and emails)
+BASE_MORE = [
+    ("Ava", "Hall", "215 Juniper Street", "Sacramento", "95814", "9165550121", "ava.hall@gmail.com"),
+    ("Lucas", "Allen", "38 Aspen Way", "Salt Lake City", "84101", "8015550152", "lucas.allen@outlook.com"),
+    ("Mia", "Torres", "9 Laurel Court", "Albuquerque", "87102", "5055550167", "mia.torres@gmail.com"),
+    ("Mason", "Nguyen", "447 Redwood Drive", "Honolulu", "96813", "8085550139", "mason.nguyen@yahoo.com"),
+    ("Amelia", "Rivera", "120 Sequoia Lane", "Las Vegas", "89101", "7025550118", "amelia.rivera@gmail.com"),
+    ("Logan", "Campbell", "76 Banyan Road", "Orlando", "32801", "4075550173", "logan.campbell@proton.me"),
+    ("Harper", "Mitchell", "305 Alder Avenue", "Kansas City", "64106", "8165550145", "harper.mitchell@gmail.com"),
+    ("Elijah", "Carter", "81 Cypress Court", "Raleigh", "27601", "9195550126", "elijah.carter@icloud.com"),
+    ("Evelyn", "Roberts", "19 Linden Street", "Pittsburgh", "15222", "4125550181", "evelyn.roberts@outlook.com"),
+    ("Benjamin", "Phillips", "560 Hawthorn Boulevard", "St. Louis", "63101", "3145550134", "ben.phillips@gmail.com"),
+    ("Charlotte", "Evans", "63 Sagebrush Trail", "Tucson", "85701", "5205550159", "charlotte.evans@gmail.com"),
+    ("Henry", "Turner", "402 Beechwood Lane", "Indianapolis", "46204", "3175550142", "henry.turner@yahoo.com"),
+    ("Grace", "Parker", "11 Holly Street", "Cleveland", "44113", "2165550108", "grace.parker@gmail.com"),
+    ("Jack", "Collins", "730 Maplewood Avenue", "Milwaukee", "53202", "4145550171", "jack.collins@outlook.com"),
+    ("Chloe", "Edwards", "58 Elmwood Road", "Richmond", "23219", "8045550166", "chloe.edwards@gmail.com"),
+    ("Samuel", "Stewart", "290 Rosewood Drive", "Louisville", "40202", "5025550137", "samuel.stewart@proton.me"),
+    ("Zoe", "Morris", "16 Fernwood Court", "Omaha", "68102", "4025550124", "zoe.morris@gmail.com"),
+    ("Owen", "Rogers", "844 Oakwood Street", "Tulsa", "74103", "9185550158", "owen.rogers@icloud.com"),
+]
 SYSTEMS = ["ERP", "CRM", "ECOM", "PARTNER"]
 ABBR = [("Street", "St"), ("Avenue", "Ave"), ("Road", "Rd"), ("Boulevard", "Blvd"),
         ("Drive", "Dr"), ("Lane", "Ln"), ("Court", "Ct")]
@@ -158,6 +179,11 @@ def generate(seed=42):
                   "zip": "95112", "phone": "408-555-0166", "email": "wei.chen+shop@gmail.com"}, "P108", "2026-05-05")
     emit("ERP", {"first": "Wei", "last": "Chen", "street": "33 Grant Ave", "city": "San Jose",
                  "zip": "95112", "phone": "(408) 555-0166", "email": "weichen@gmail.com"}, "P108", "2026-03-12")
+    # ---- scale-up personas (added after the planted cases so earlier record IDs stay unchanged) ----
+    for n, p in enumerate(BASE_MORE, 1):
+        k = rng.choice([1, 2, 2, 3, 3, 4])
+        for s in rng.sample(SYSTEMS, k):
+            emit(s, _variant(p, rng), f"P{200 + n:03d}")
     return data, truth
 
 

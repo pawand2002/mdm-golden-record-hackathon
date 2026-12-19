@@ -31,7 +31,7 @@ Meet Joseph Lewis. Three systems hold three different records of him. Which one 
 The business requirement: one trusted customer record from many systems. Ingest, standardise and match records, explain duplicates with AI, send uncertain ones to a human, and keep full lineage.
 
 ## 3. Customer data (0:22)  NEW
-Customer data comes from four systems: ERP, CRM, e-commerce and a partner feed, 67 sample records. CRM is trusted most. Hard cases are planted on purpose, like two different John Smiths.
+Customer data comes from four systems: ERP, CRM, e-commerce and a partner feed, 114 sample records. CRM is trusted most. Hard cases are planted on purpose, like two different John Smiths.
 
 ## 4. Same person (0:37)
 Same person, three spellings, three phone formats. Only the email matches exactly. Without matching, every report counts him three times.
@@ -40,13 +40,13 @@ Same person, three spellings, three phone formats. Only the email matches exactl
 One Databricks Job runs everything. Bronze keeps raw data, silver cleans and scores it, gold holds golden records, and every change is audited.
 
 ## 6. Four sources (1:02)
-Step one: ingest. Four systems use four different column names. All 67 records land in bronze, untouched.
+Step one: ingest. Four systems use four different column names. All 114 records land in bronze, untouched.
 
 ## 7. Standardise (1:12)
 Step two: standardise. Case, name order and phone formats are cleaned, so Michael Brown matches himself across systems. Nicknames map too, like Liz to Elizabeth.
 
 ## 8. Blocking (1:25)
-Step three: blocking. Comparing everyone with everyone means 2,211 pairs. Blocking keys cut that to 84, twenty-six times fewer.
+Step three: blocking. Comparing everyone with everyone means 6,441 pairs. Blocking keys cut that to 143, forty-five times fewer.
 
 ## 9. Scoring (1:35)
 Step four: scoring. Name, email, phone and address each get a weight. Rules lift exact matches and cap name conflicts. High scores merge automatically, middle scores go to review, low scores are ignored.
@@ -58,7 +58,7 @@ Step five: explain. A model on Databricks writes a reason for every pair. It mer
 Step six: human in the loop. Three uncertain pairs wait for a data steward, each with its score and the model's view.
 
 ## 12. Approve (2:20)
-Step seven: approve. The steward approves James Wilson. The golden records rebuild from 32 to 31, and the decision is logged.
+Step seven: approve. The steward approves James Wilson. The golden records rebuild from 50 to 49, and the decision is logged.
 
 ## 13. Reject (2:32)
 Step eight: reject. Carlos and Maria share an address but are different people, so they stay separate, recorded as a cannot-link.
@@ -70,7 +70,7 @@ Step nine: the golden record. Joseph Lewis merges three sources, and every value
 Step ten: audit. Merges, approvals, rejections and rebuilds are all written to an append-only trail. These rows are illustrative.
 
 ## 16. Results (3:10)
-On this demo set, 67 records became 32 golden records. Auto-merge precision is 100 percent with no wrong merges, and one true duplicate waits for a steward by design.
+On this demo set, 114 records became 50 golden records. Auto-merge precision is 100 percent with no wrong merges, and one true duplicate waits for a steward by design.
 
 ## 17. CI/CD (3:25)
 A Databricks Asset Bundle validates, deploys and runs the pipeline and the app. Pull requests run a test gate first.
