@@ -30,27 +30,6 @@ git clone https://github.com/pawand2002/mdm-golden-record-hackathon.git
 
 ![Architecture diagram](docs/architecture-diagram-2026-12-19.png)
 
-The same flow as a text sketch:
-
-```
-ERP / CRM / E-comm / Partner   (own schemas)
-        |  01 ingest
-        v
-  bronze.{erp,crm,ecom,partner}      raw + _src_system + _ingest_ts
-        |  02 standardise, block, score, band
-        v
-  silver.customers  silver.match_pairs  (AUTO_MERGE >= 0.92 | REVIEW >= 0.70 | NO_MATCH)
-        |  03 ai_query explains each pair (advises only)
-        v
-  silver.pair_explanations
-        |  accepted pairs = auto-merge + steward approvals
-        v
-  gold.customer_golden  gold.lineage  gold.cluster_members      audit.merge_history
-        ^                                                              ^
-        +---------- Steward app (Databricks App, Streamlit) -----------+
-                    approve / reject / unmerge -> decisions + audit + rebuilt golden
-```
-
 Design choices worth knowing:
 - **The AI explains; it never merges.** Auto-merge comes from the deterministic score, and uncertain
   pairs go to a human. If the model call fails, a rule-based explanation is stored with `source = RULES`.
