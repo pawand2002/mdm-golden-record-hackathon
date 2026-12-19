@@ -43,17 +43,20 @@ Design choices worth knowing:
 
 ## Layout
 
-```
-databricks.yml                 bundle: variables and targets (dev, prod, ci)
-resources/mdm_pipeline.job.yml 3-task serverless job
-resources/mdm_steward.app.yml  Databricks App + SQL warehouse + user scope "sql"
-src/01-..03-*.py               pipeline notebooks;  src/mdm_sample.py  sample data
-app/app.py app.yaml            steward console;     app/mdm_core.py    shared matching + survivorship logic
-tests/test_pipeline_local.py   matching regression gate (runs without a workspace)
-.github/workflows/deploy-2026-12-19.yml   CI/CD
-ai-hackathon-mdm-presentation.pptx    hackathon presentation (animated)
-docs/                            architecture diagram; docs/screenshots/ steward app screenshots
-```
+| Path | What it is |
+|---|---|
+| `databricks.yml` | Bundle variables and targets (dev, prod, ci) |
+| `resources/mdm_pipeline.job.yml` | Three-task serverless job |
+| `resources/mdm_steward.app.yml` | Databricks App, SQL warehouse and user scope `sql` |
+| `src/01-...py`, `02-...py`, `03-...py` | Pipeline notebooks: ingest, standardise and match, explain and build golden |
+| `src/mdm_sample.py` | Sample data generator (114 records, 100 true duplicate pairs) |
+| `app/app.py`, `app/app.yaml` | Steward console (Streamlit) |
+| `app/mdm_core.py` | Shared matching and survivorship logic |
+| `tests/test_pipeline_local.py` | Matching regression gate, runs without a workspace |
+| `tests/test_approval_flow_live.py` | Live test of the approval flow |
+| `.github/workflows/deploy-2026-12-19.yml` | CI/CD workflow |
+| `docs/` | Architecture diagram and steward app screenshots |
+| `ai-hackathon-mdm-presentation.pptx` | Hackathon presentation (animated) |
 
 ## Run it
 
